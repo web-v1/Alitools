@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Codes - Your Bros-Ever</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+    }
+    .container {
+      background: #1e293b;
+      padding: 26px 20px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      border: 1px solid #334155;
+    }
+    h1 {
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 6px;
+      color: #38bdf8;
+    }
+    p.subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #38bdf8;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary-btn:hover {
+      background: #0369a1;
+    }
+    .primary-btn:disabled {
+      background: #475569;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      color: #fbbf24;
+      min-height: 18px;
+    }
+    .error {
+      color: #f87171;
+    }
+    .result-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid #334155;
+      display: none;
+      text-align: center;
+    }
+    .result-box img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: #0f172a;
+    }
+    .video-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+    .download-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dl-btn {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      color: #ffffff;
+      text-align: center;
+      cursor: pointer;
+    }
+    .btn-full {
+      background: #16a34a;
+    }
+    .btn-full:hover {
+      background: #15803d;
+    }
+    .btn-video-only {
+      background: #2563eb;
+    }
+    .btn-video-only:hover {
+      background: #1d4ed8;
+    }
+    .btn-mp3 {
+      background: #d97706;
+    }
+    .btn-mp3:hover {
+      background: #b45309;
+    }
+    .ad-slot {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      width: 100%;
+    }
+    .ad-native {
+      margin-top: 16px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Ali Codes</h1>
+    <p class="subtitle">Facebook &amp; YouTube Downloader — Full MP4, No-Voice Video &amp; MP3</p>
+
+    <input type="text" id="videoUrl" placeholder="Paste Karta Katau ke Link here..." />
+    <button id="fetchBtn" class="primary-btn" onclick="fetchMedia()">Get Download Options</button>
+
+    <div id="statusMsg" class="status"></div>
+
+    <div id="resultBox" class="result-box">
+      <img id="thumbImg" src="" alt="Preview Thumbnail" />
+      <div id="videoTitle" class="video-title"></div>
+
+      <div class="download-actions">
+        <a id="btnFullVideo" class="dl-btn btn-full" href="#" target="_blank" rel="noopener noreferrer" onclick="triggerSmartlink()">
+          Full Video + Audio (MP4 - CapCut Ready)
+        </a>
+        <a id="btnVideoOnly" class="dl-btn btn-video-only" href="#" target="_blank" rel="noopener noreferrer" onclick="triggerSmartlink()">
+          Only Video (No Voice)
+        </a>
+        <a id="btnMp3" class="dl-btn btn-mp3" href="#" target="_blank" rel="noopener noreferrer" onclick="triggerSmartlink()">
+          MP3 / Audio Only
+        </a>
+      </div>
+    </div>
+
+    <!-- Banner 320x50 -->
+    <div class="ad-slot">
+      <script type="text/javascript">
+        atOptions = {
+          'key' : '54d758ba42347de9e513cb7151a40758',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script type="text/javascript" src="https://www.highperformanceformat.com/54d758ba42347de9e513cb7151a40758/invoke.js"></script>
+    </div>
+
+    <!-- Native Banner -->
+    <div class="ad-native">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/face998c157ff4fdc4cfc517e1a632cb"></script>
+      <div id="container-face998c157ff4fdc4cfc517e1a632cb"></div>
+    </div>
+  </div>
+
+  <script>
+    const SMARTLINK_URL = "https://ardance.org/4/101afb870a709eeae8dc27dc1c6436b8";
+
+    function triggerSmartlink() {
+      try {
+        window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
+      } catch (e) {
+        // Ignore popup blocker issues if browser restricts secondary tab
+      }
+    }
+
+    function configureButton(el, url, fallbackUrl, labelText) {
+      if (url) {
+        el.href = url;
+        el.style.display = "block";
+        el.textContent = labelText;
+      } else if (fallbackUrl) {
+        el.href = fallbackUrl;
+        el.style.display = "block";
+        el.textContent = labelText;
+      } else {
+        el.style.display = "none";
+      }
+    }
+
+    async function fetchMedia() {
+      const urlInput = document.getElementById("videoUrl").value.trim();
+      const statusMsg = document.getElementById("statusMsg");
+      const resultBox = document.getElementById("resultBox");
+      const fetchBtn = document.getElementById("fetchBtn");
+
+      if (!urlInput) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = "Link Leng hau video pe click karke tab link copy karta.";
+        return;
+      }
+
+      fetchBtn.disabled = true;
+      fetchBtn.textContent = "Extracting...";
+      statusMsg.className = "status";
+      statusMsg.textContent = "Resolving Horahal hau ruk...";
+      resultBox.style.display = "none";
+
+      try {
+        const res = await fetch("/api/extract", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: urlInput })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.error) {
+          statusMsg.className = "status error";
+          statusMsg.textContent = data.error || "Re Leng vegelau url extract nai velau.";
+        } else {
+          statusMsg.textContent = "";
+          document.getElementById("videoTitle").textContent = data.title || "Media Ready Hau";
+
+          const thumb = document.getElementById("thumbImg");
+          if (data.thumbnail) {
+            thumb.src = data.thumbnail;
+            thumb.style.display = "block";
+          } else {
+            thumb.style.display = "none";
+          }
+
+          const fullUrl = data.full_video_url || "";
+          const videoOnlyUrl = data.video_only_url || fullUrl;
+          const audioUrl = data.audio_url || fullUrl;
+
+          configureButton(
+            document.getElementById("btnFullVideo"),
+            fullUrl,
+            null,
+            "Full Video + Audio Rahtau"
+          );
+          configureButton(
+            document.getElementById("btnVideoOnly"),
+            videoOnlyUrl,
+            fullUrl,
+            "Only Video (No Voice) Rahtau"
+          );
+          configureButton(
+            document.getElementById("btnMp3"),
+            audioUrl,
+            fullUrl,
+            "MP3 / Audio Only Rakhtau"
+          );
+
+          resultBox.style.display = "block";
+        }
+      } catch (err) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = "Server Leng velegau.";
+      } finally {
+        fetchBtn.disabled = false;
+        fetchBtn.textContent = "Get Download Options";
+      }
+    }
+  </script>
+
+  <!-- Social Bar -->
+  <script data-cfasync="false" src="https://bellnewyork.org/14/c5d044ee546c7104d197cf6282d6fbc7"></script>
+</body>
+</html>
