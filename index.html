@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Codes - Free YouTube &amp; Facebook Video Downloader (MP4, Shorts, Reels, MP3)</title>
+  <meta name="description" content="Download YouTube videos, YouTube Shorts, Facebook videos, and Reels in 1080p MP4 (CapCut ready), No-Voice Video, or MP3 audio online for free with Ali Codes Social Media Video Downloader." />
+  <meta name="keywords" content="youtube video downloader, facebook video downloader, social media video downloader, youtube shorts downloader, facebook reels downloader, download youtube to mp4, youtube to mp3 downloader, capcut video downloader, ali codes downloader, online video downloader" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Ali Codes" />
+  <link rel="canonical" href="https://ali-tools-online.vercel.app/" />
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ali Codes" />
+  <meta property="og:title" content="Ali Codes - Free YouTube &amp; Facebook Video Downloader (MP4 &amp; MP3)" />
+  <meta property="og:description" content="Fast, free online social media video downloader for YouTube, Shorts, Facebook Videos, and Reels. Save as CapCut-ready MP4, No-Voice Video, or MP3." />
+  <meta property="og:url" content="https://ali-tools-online.vercel.app/" />
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ali Codes - YouTube &amp; Facebook Video Downloader" />
+  <meta name="twitter:description" content="Download YouTube &amp; Facebook videos, Shorts, and Reels in HD MP4 or MP3." />
+
+  <!-- Structured Data (JSON-LD) for Google Search Console Rich Indexing -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Ali Codes Video Downloader",
+        "url": "https://ali-tools-online.vercel.app/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Android, iOS, Windows, macOS",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Online YouTube video downloader, YouTube Shorts downloader, Facebook Reels downloader, and MP3 audio extractor."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How to download YouTube and Facebook videos in MP4?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste your YouTube video, Shorts, Facebook video, or Reels link into Ali Codes, click Get Download Options, and choose Full Video + Audio (MP4), Only Video (No Voice), or MP3 Audio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are downloaded MP4 videos supported in CapCut and mobile galleries?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Ali Codes extracts universal H.264 (AVC1) MP4 streams that work smoothly in CapCut, Android Gallery, and iOS without unsupported format errors."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .container {
+      background: #1e293b;
+      padding: 26px 20px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      border: 1px solid #334155;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 26px;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #38bdf8;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary-btn:hover {
+      background: #0369a1;
+    }
+    .primary-btn:disabled {
+      background: #475569;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      color: #fbbf24;
+      min-height: 18px;
+      word-break: break-word;
+    }
+    .error {
+      color: #f87171;
+    }
+    .result-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid #334155;
+      display: none;
+      text-align: center;
+    }
+    .result-box img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: #0f172a;
+    }
+    .video-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+    .download-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dl-btn {
+      display: block;
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      color: #ffffff;
+      text-align: center;
+      cursor: pointer;
+    }
+    .btn-full {
+      background: #16a34a;
+    }
+    .btn-full:hover {
+      background: #15803d;
+    }
+    .btn-video-only {
+      background: #2563eb;
+    }
+    .btn-video-only:hover {
+      background: #1d4ed8;
+    }
+    .btn-mp3 {
+      background: #d97706;
+    }
+    .btn-mp3:hover {
+      background: #b45309;
+    }
+    .btn-smartlink {
+      background: #7c3aed;
+      margin-top: 4px;
+    }
+    .btn-smartlink:hover {
+      background: #6d28d9;
+    }
+    .ad-slot {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      width: 100%;
+    }
+    .ad-native {
+      margin-top: 16px;
+      width: 100%;
+    }
+    .seo-content {
+      margin-top: 24px;
+      width: 100%;
+      max-width: 520px;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    .seo-content h2 {
+      font-size: 16px;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+    .seo-content p {
+      margin-bottom: 12px;
+    }
+    .seo-content ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+    .seo-content li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Ali Codes</h1>
+      <p class="subtitle">Free YouTube &amp; Facebook Video Downloader — Full MP4, No-Voice Video &amp; MP3</p>
+    </header>
+
+    <input type="text" id="videoUrl" aria-label="Video URL" placeholder="Paste YouTube, Shorts, Facebook Video or Reels link..." />
+    <button id="fetchBtn" class="primary-btn" onclick="fetchMedia()">Get Download Options</button>
+
+    <div id="statusMsg" class="status" role="status"></div>
+
+    <section id="resultBox" class="result-box" aria-label="Download Options">
+      <img id="thumbImg" src="" alt="Video Preview Thumbnail" />
+      <div id="videoTitle" class="video-title"></div>
+
+      <div class="download-actions">
+        <!-- Direct 1-click file downloads (No ad hijacking on these 3 buttons) -->
+        <a id="btnFullVideo" class="dl-btn btn-full" href="#">
+          Download Full Video + Audio (MP4 - CapCut Ready)
+        </a>
+        <a id="btnVideoOnly" class="dl-btn btn-video-only" href="#">
+          Download Only Video (No Voice)
+        </a>
+        <a id="btnMp3" class="dl-btn btn-mp3" href="#">
+          Download MP3 / Audio Only
+        </a>
+
+        <!-- Dedicated Smartlink Button (Last Button) -->
+        <a id="btnSmartlink" class="dl-btn btn-smartlink" href="https://ardance.org/4/101afb870a709eeae8dc27dc1c6436b8" target="_blank" rel="noopener noreferrer">
+          Fast Mirror / Support Server (Ad)
+        </a>
+      </div>
+    </section>
+
+    <!-- Banner 320x50 -->
+    <div class="ad-slot">
+      <script type="text/javascript">
+        atOptions = {
+          'key' : '54d758ba42347de9e513cb7151a40758',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script type="text/javascript" src="https://www.highperformanceformat.com/54d758ba42347de9e513cb7151a40758/invoke.js"></script>
+    </div>
+
+    <!-- Native Banner -->
+    <div class="ad-native">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/face998c157ff4fdc4cfc517e1a632cb"></script>
+      <div id="container-face998c157ff4fdc4cfc517e1a632cb"></div>
+    </div>
+  </main>
+
+  <!-- Search Engine Indexable Content for Google Search Console -->
+  <section class="seo-content">
+    <h2>Online Social Media Video Downloader — YouTube &amp; Facebook</h2>
+    <p>
+      <strong>Ali Codes</strong> is a fast, free online video downloader designed to save YouTube videos, YouTube Shorts, Facebook videos, and Facebook Reels directly to your phone or computer in universal H.264 MP4 format.
+    </p>
+    <ul>
+      <li><strong>Full Video + Audio (MP4):</strong> CapCut-compatible MP4 video with clear sound, ready for editing and sharing.</li>
+      <li><strong>Only Video (No Voice):</strong> Download clean silent video tracks for B-roll, status edits, and voiceovers.</li>
+      <li><strong>MP3 / Audio Only:</strong> Extract audio tracks directly from YouTube and Facebook videos.</li>
+    </ul>
+  </section>
+
+  <script>
+    function buildProxyUrl(directUrl, filename, fallbackExt) {
+      if (!directUrl) return "";
+      const safeName = (filename || "AliCodes_Media")
+        .replace(/[^a-zA-Z0-9 _-]/g, "")
+        .trim()
+        .slice(0, 45) || "AliCodes_Media";
+      return `/api/download?url=${encodeURIComponent(directUrl)}&name=${encodeURIComponent(safeName + "." + fallbackExt)}`;
+    }
+
+    function setDownloadButton(el, directUrl, title, ext, label) {
+      if (!directUrl) {
+        el.style.display = "none";
+        return;
+      }
+      el.style.display = "block";
+      el.textContent = label;
+      el.href = buildProxyUrl(directUrl, title, ext);
+      el.setAttribute("download", `${title || "video"}.${ext}`);
+    }
+
+    async function fetchMedia() {
+      const urlInput = document.getElementById("videoUrl").value.trim();
+      const statusMsg = document.getElementById("statusMsg");
+      const resultBox = document.getElementById("resultBox");
+      const fetchBtn = document.getElementById("fetchBtn");
+
+      if (!urlInput) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = "Please paste a valid YouTube or Facebook link.";
+        return;
+      }
+
+      fetchBtn.disabled = true;
+      fetchBtn.textContent = "Processing...";
+      statusMsg.className = "status";
+      statusMsg.textContent = "Extracting direct video and audio streams...";
+      resultBox.style.display = "none";
+
+      try {
+        const res = await fetch("/api/extract", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: urlInput })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.error) {
+          statusMsg.className = "status error";
+          statusMsg.textContent = data.error || "Failed to extract media.";
+        } else {
+          statusMsg.textContent = "";
+          const title = data.title || "AliCodes_Video";
+          document.getElementById("videoTitle").textContent = title;
+
+          const thumb = document.getElementById("thumbImg");
+          if (data.thumbnail) {
+            thumb.src = data.thumbnail;
+            thumb.style.display = "block";
+          } else {
+            thumb.style.display = "none";
+          }
+
+          const fullUrl = data.full_video_url || "";
+          const videoOnlyUrl = data.video_only_url || fullUrl;
+          const audioUrl = data.audio_url || fullUrl;
+
+          setDownloadButton(
+            document.getElementById("btnFullVideo"),
+            fullUrl,
+            title,
+            "mp4",
+            "Download Full Video + Audio (MP4 - CapCut Ready)"
+          );
+          setDownloadButton(
+            document.getElementById("btnVideoOnly"),
+            videoOnlyUrl,
+            title + "_novoice",
+            "mp4",
+            "Download Only Video (No Voice)"
+          );
+          setDownloadButton(
+            document.getElementById("btnMp3"),
+            audioUrl,
+            title,
+            "mp3",
+            "Download MP3 / Audio Only"
+          );
+
+          resultBox.style.display = "block";
+        }
+      } catch (err) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = "Server error. Please try again.";
+      } finally {
+        fetchBtn.disabled = false;
+        fetchBtn.textContent = "Get Download Options";
+      }
+    }
+  </script>
+
+  <!-- Social Bar -->
+  <script data-cfasync="false" src="https://bellnewyork.org/14/c5d044ee546c7104d197cf6282d6fbc7"></script>
+</body>
+</html>
