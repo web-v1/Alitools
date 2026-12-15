@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ali Codes - YouTube &amp; Facebook Video Downloader (MP4, Shorts, Reels, MP3)</title>
-  <meta name="description" content="Download YouTube videos, YouTube Shorts, Facebook videos, and Facebook Reels in MP4 (CapCut ready), Only Video (No Voice), or MP3 audio free with Ali Codes." />
+  <meta name="description" content="Download YouTube videos, YouTube Shorts, Facebook videos, and Facebook Reels in MP4, Only Video (No Voice), or MP3 audio free with Ali Codes Bros-Ever." />
   <meta name="keywords" content="youtube video downloader, facebook video downloader, social media video downloader, youtube shorts downloader, facebook reels downloader, download youtube to mp4, youtube to mp3, capcut video downloader, ali codes" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Ali Codes" />
@@ -181,11 +181,11 @@
   <main class="container">
     <header>
       <h1>Ali Codes</h1>
-      <p class="subtitle">Free YouTube &amp; Facebook Video Downloader — Full MP4, No-Voice Video &amp; MP3</p>
+      <p class="subtitle">Dahita link</p>
     </header>
 
-    <input type="text" id="videoUrl" aria-label="Video URL" placeholder="Paste YouTube, Shorts, Facebook Video or Reels link..." />
-    <button id="fetchBtn" class="primary-btn" onclick="fetchMedia()">Get Download Options</button>
+    <input type="text" id="videoUrl" aria-label="Video URL" placeholder="Paste Kar katau ke link..." />
+    <button id="fetchBtn" class="primary-btn" onclick="fetchMedia()">Jo Download Options La</button>
 
     <div id="statusMsg" class="status" role="status"></div>
 
@@ -196,17 +196,17 @@
 
       <div class="download-actions">
         <a id="btnFullVideo" class="dl-btn btn-full" href="#" target="_blank" rel="noopener noreferrer">
-          Download Full Video + Audio (MP4 - CapCut Ready)
+          Download Full Video + Audio (MP4)
         </a>
         <a id="btnVideoOnly" class="dl-btn btn-video-only" href="#" target="_blank" rel="noopener noreferrer">
-          Download Only Video (No Voice)
+          Download Only Video (Voice Nai Rahtau)
         </a>
         <a id="btnMp3" class="dl-btn btn-mp3" href="#" target="_blank" rel="noopener noreferrer">
-          Download Audio Only (M4A / Audio)
+          Download Audio Only (vocal matre)
         </a>
 
         <a id="btnSmartlink" class="dl-btn btn-smartlink" href="https://ardance.org/4/101afb870a709eeae8dc27dc1c6436b8" target="_blank" rel="noopener noreferrer">
-          Bonus / Support Link (Ad)
+          Dhekh Ads
         </a>
       </div>
     </section>
@@ -254,14 +254,14 @@
 
       if (!urlInput) {
         statusMsg.className = "status error";
-        statusMsg.textContent = "Please paste a valid YouTube or Facebook link.";
+        statusMsg.textContent = "Re Link leng hau video pe click karke tab copy kar link.";
         return;
       }
 
       fetchBtn.disabled = true;
       fetchBtn.textContent = "Processing...";
       statusMsg.className = "status";
-      statusMsg.textContent = "Extracting direct video and audio streams...";
+      statusMsg.textContent = "Extracing horahal hau...";
       resultBox.style.display = "none";
       streamNote.style.display = "none";
       streamNote.textContent = "";
@@ -277,7 +277,7 @@
 
         if (!res.ok || data.error) {
           statusMsg.className = "status error";
-          statusMsg.textContent = data.error || "Failed to extract media.";
+          statusMsg.textContent = data.error || "Failed to extract(Leng Vegelau).";
         } else {
           statusMsg.textContent = "";
           const title = data.title || "AliCodes_Video";
@@ -298,23 +298,23 @@
           setDirectButton(
             document.getElementById("btnFullVideo"),
             fullUrl,
-            "Download Full Video + Audio (MP4 - CapCut Ready)"
+            "Download Full Video + Audio(mp4 rakhtau)"
           );
           setDirectButton(
             document.getElementById("btnVideoOnly"),
             videoOnlyUrl,
-            "Download Only Video (No Voice)"
+            "Download Only Video (nai rahtau Voice)"
           );
           setDirectButton(
             document.getElementById("btnMp3"),
             audioUrl,
-            "Download Audio Only (M4A / Audio)"
+            "Download Audio Only (vocal matre)"
           );
 
           if (!fullUrl && videoOnlyUrl && audioUrl) {
             streamNote.style.display = "block";
             streamNote.textContent =
-              "Is video ke liye single combined stream nahi mila—CapCut mein awaaz ke saath edit karne ke liye 'Only Video' aur 'Audio Only' dono download karke align kar lo.";
+              "laula";
           }
 
           resultBox.style.display = "block";
@@ -324,7 +324,7 @@
         statusMsg.textContent = "Server error. Please try again.";
       } finally {
         fetchBtn.disabled = false;
-        fetchBtn.textContent = "Get Download Options";
+        fetchBtn.textContent = "Jo Download Option lww";
       }
     }
   </script>
