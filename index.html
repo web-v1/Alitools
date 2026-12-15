@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Codes - YouTube &amp; Facebook Video Downloader (MP4, Shorts, Reels, MP3)</title>
+  <meta name="description" content="Download YouTube videos, YouTube Shorts, Facebook videos, and Facebook Reels in MP4 (CapCut ready), Only Video (No Voice), or MP3 audio free with Ali Codes." />
+  <meta name="keywords" content="youtube video downloader, facebook video downloader, social media video downloader, youtube shorts downloader, facebook reels downloader, download youtube to mp4, youtube to mp3, capcut video downloader, ali codes" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Ali Codes" />
+  <link rel="canonical" href="https://ali-tools-online.vercel.app/" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .container {
+      background: #1e293b;
+      padding: 26px 20px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      border: 1px solid #334155;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 26px;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #38bdf8;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary-btn:hover {
+      background: #0369a1;
+    }
+    .primary-btn:disabled {
+      background: #475569;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      color: #fbbf24;
+      min-height: 18px;
+      word-break: break-word;
+    }
+    .error {
+      color: #f87171;
+    }
+    .stream-note {
+      font-size: 12px;
+      color: #fbbf24;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      display: none;
+    }
+    .result-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid #334155;
+      display: none;
+      text-align: center;
+    }
+    .result-box img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: #0f172a;
+    }
+    .video-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+    .download-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dl-btn {
+      display: block;
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      color: #ffffff;
+      text-align: center;
+      cursor: pointer;
+    }
+    .btn-full {
+      background: #16a34a;
+    }
+    .btn-full:hover {
+      background: #15803d;
+    }
+    .btn-video-only {
+      background: #2563eb;
+    }
+    .btn-video-only:hover {
+      background: #1d4ed8;
+    }
+    .btn-mp3 {
+      background: #d97706;
+    }
+    .btn-mp3:hover {
+      background: #b45309;
+    }
+    .btn-smartlink {
+      background: #7c3aed;
+      margin-top: 4px;
+    }
+    .btn-smartlink:hover {
+      background: #6d28d9;
+    }
+    .ad-slot {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 50px;
+      width: 100%;
+    }
+    .ad-native {
+      margin-top: 16px;
+      min-height: 60px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Ali Codes</h1>
+      <p class="subtitle">Free YouTube &amp; Facebook Video Downloader — Full MP4, No-Voice Video &amp; MP3</p>
+    </header>
+
+    <input type="text" id="videoUrl" aria-label="Video URL" placeholder="Paste YouTube, Shorts, Facebook Video or Reels link..." />
+    <button id="fetchBtn" class="primary-btn" onclick="fetchMedia()">Get Download Options</button>
+
+    <div id="statusMsg" class="status" role="status"></div>
+
+    <section id="resultBox" class="result-box" aria-label="Download Options">
+      <img id="thumbImg" src="" alt="Video Preview Thumbnail" />
+      <div id="videoTitle" class="video-title"></div>
+      <div id="streamNote" class="stream-note"></div>
+
+      <div class="download-actions">
+        <a id="btnFullVideo" class="dl-btn btn-full" href="#" target="_blank" rel="noopener noreferrer">
+          Download Full Video + Audio (MP4 - CapCut Ready)
+        </a>
+        <a id="btnVideoOnly" class="dl-btn btn-video-only" href="#" target="_blank" rel="noopener noreferrer">
+          Download Only Video (No Voice)
+        </a>
+        <a id="btnMp3" class="dl-btn btn-mp3" href="#" target="_blank" rel="noopener noreferrer">
+          Download Audio Only (M4A / Audio)
+        </a>
+
+        <a id="btnSmartlink" class="dl-btn btn-smartlink" href="https://ardance.org/4/101afb870a709eeae8dc27dc1c6436b8" target="_blank" rel="noopener noreferrer">
+          Bonus / Support Link (Ad)
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot" id="ad-banner-320x50">
+      <script type="text/javascript">
+        atOptions = {
+          'key' : '54d758ba42347de9e513cb7151a40758',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script type="text/javascript" src="https://www.highperformanceformat.com/54d758ba42347de9e513cb7151a40758/invoke.js"></script>
+    </div>
+
+    <div class="ad-native" id="ad-native-banner">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/face998c157ff4fdc4cfc517e1a632cb"></script>
+      <div id="container-face998c157ff4fdc4cfc517e1a632cb"></div>
+    </div>
+  </main>
+
+  <script>
+    function setDirectButton(el, directUrl, label) {
+      if (!directUrl) {
+        el.style.display = "none";
+        el.removeAttribute("href");
+        return;
+      }
+      el.style.display = "block";
+      el.textContent = label;
+      el.href = directUrl;
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+      el.removeAttribute("download");
+    }
+
+    async function fetchMedia() {
+      const urlInput = document.getElementById("videoUrl").value.trim();
+      const statusMsg = document.getElementById("statusMsg");
+      const resultBox = document.getElementById("resultBox");
+      const fetchBtn = document.getElementById("fetchBtn");
+      const streamNote = document.getElementById("streamNote");
+
+      if (!urlInput) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = "Please paste a valid YouTube or Facebook link.";
+        return;
+      }
+
+      fetchBtn.disabled = true;
+      fetchBtn.textContent = "Processing...";
+      statusMsg.className = "status";
+      statusMsg.textContent = "Extracting direct video and audio streams...";
+      resultBox.style.display = "none";
+      streamNote.style.display = "none";
+      streamNote.textContent = "";
+
+      try {
+        const res = await fetch("/api/extract", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: urlInput })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.error) {
+          statusMsg.className = "status error";
+          statusMsg.textContent = data.error || "Failed to extract media.";
+        } else {
+          statusMsg.textContent = "";
+          const title = data.title || "AliCodes_Video";
+          document.getElementById("videoTitle").textContent = title;
+
+          const thumb = document.getElementById("thumbImg");
+          if (data.thumbnail) {
+            thumb.src = data.thumbnail;
+            thumb.style.display = "block";
+          } else {
+            thumb.style.display = "none";
+          }
+
+          const fullUrl = data.full_video_url || "";
+          const videoOnlyUrl = data.video_only_url || "";
+          const audioUrl = data.audio_url || "";
+
+          setDirectButton(
+            document.getElementById("btnFullVideo"),
+            fullUrl,
+            "Download Full Video + Audio (MP4 - CapCut Ready)"
+          );
+          setDirectButton(
+            document.getElementById("btnVideoOnly"),
+            videoOnlyUrl,
+            "Download Only Video (No Voice)"
+          );
+          setDirectButton(
+            document.getElementById("btnMp3"),
+            audioUrl,
+            "Download Audio Only (M4A / Audio)"
+          );
+
+          if (!fullUrl && videoOnlyUrl && audioUrl) {
+            streamNote.style.display = "block";
+            streamNote.textContent =
+              "Is video ke liye single combined stream nahi mila—CapCut mein awaaz ke saath edit karne ke liye 'Only Video' aur 'Audio Only' dono download karke align kar lo.";
+          }
+
+          resultBox.style.display = "block";
+        }
+      } catch (err) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = "Server error. Please try again.";
+      } finally {
+        fetchBtn.disabled = false;
+        fetchBtn.textContent = "Get Download Options";
+      }
+    }
+  </script>
+
+  <script data-cfasync="false" src="https://bellnewyork.org/14/c5d044ee546c7104d197cf6282d6fbc7"></script>
+</body>
+</html>
